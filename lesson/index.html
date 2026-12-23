@@ -1693,7 +1693,7 @@ function dativInit(){
     }
   }
   var demo = null, touched = false, seq = ['auf','unter','neben','über','in','zwischen','hinter','vor','an'], di = 0;
-  $$('#preps button').forEach(function(b){ b.onclick = function(){ touched = true; clearInterval(demo); prep = b.dataset.p; $$('#preps button').forEach(function(x){ x.setAttribute('aria-pressed', x===b); }); render(true); }; });
+  $$('.preps button').forEach(function(b){ b.onclick = function(){ touched = true; clearInterval(demo); prep = b.dataset.p; $$('.preps button').forEach(function(x){ x.setAttribute('aria-pressed', x===b); }); render(true); }; });
   $$('[data-mode]').forEach(function(b){ b.onclick = function(){ touched = true; clearInterval(demo); mode = b.dataset.mode; $$('[data-mode]').forEach(function(x){ x.setAttribute('aria-pressed', x===b); }); render(true); }; });
   render(false);
   woBox.addEventListener('pointerdown', function(){ touched = true; clearInterval(demo); }, {once:true});
@@ -1703,7 +1703,7 @@ function dativInit(){
       if(touched){ clearInterval(demo); return; }
       di = (di+1) % seq.length; prep = seq[di];
       if(di % 3 === 2){ mode = mode==='dat' ? 'akk' : 'dat'; $$('[data-mode]').forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.mode===mode); }); }
-      $$('#preps button').forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.p===prep); });
+      $$('.preps button').forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.p===prep); });
       render(true);
     }, 2400);
   }, function(){ clearInterval(demo); demo = null; });
